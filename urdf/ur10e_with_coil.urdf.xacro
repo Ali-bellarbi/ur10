@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="ur10e_with_coil">
+
+  <xacro:arg name="name" default="ur"/>
+  <xacro:arg name="ur_type" default="ur10e"/>
+  <xacro:arg name="sim_gazebo" default="true"/>
+  <xacro:arg name="simulation_controllers" default=""/>
+  
+  <xacro:arg name="initial_positions_file" default="$(find ur_description)/config/initial_positions.yaml"/>
+  
+  <xacro:arg name="safety_limits" default="false"/>
+  <xacro:arg name="safety_pos_margin" default="0.15"/>
+  <xacro:arg name="safety_k_position" default="20"/>
+
+  <xacro:include filename="$(find ur_description)/urdf/ur.urdf.xacro" />
+
+  <link name="coil_plate">
+    <visual>
+      <origin xyz="0 0 0.0055" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.06" length="0.011"/></geometry>
+      <material name="silver"><color rgba="0.75 0.75 0.75 1.0"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.0055" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <link name="coil_tip_bottom">
+    <visual>
+      <origin xyz="0 0 0.0235" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.0235" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00046" ixy="0" ixz="0" iyy="0.00046" iyz="0" izz="0.00092"/>
+    </inertial>
+  </link>
+
+  <link name="coil_winding">
+    <visual>
+      <origin xyz="0 0 0.141" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.04" length="0.230"/></geometry>
+      <material name="copper"><color rgba="0.8 0.4 0.1 1.0"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.141" rpy="0 0 0"/>
+      <mass value="7.5"/>
+      <inertia ixx="0.036" ixy="0" ixz="0" iyy="0.036" iyz="0" izz="0.006"/>
+    </inertial>
+  </link>
+
+  <link name="coil_tip_top">
+    <visual>
+      <origin xyz="0 0 0.2585" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.043" length="0.005"/></geometry>
+      <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.2585" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00046" ixy="0" ixz="0" iyy="0.00046" iyz="0" izz="0.00092"/>
+    </inertial>
+  </link>
+
+  <link name="coil_frame">
+    <visual>
+      <origin xyz="0 0 0.141" rpy="0 0 0"/>
+      <geometry><box size="0.087 0.087 0.260"/></geometry>
+      <material name="glass"><color rgba="0.5 0.5 0.5 0.2"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.141" rpy="0 0 0"/>
+      <geometry><box size="0.087 0.087 0.260"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.141" rpy="0 0 0"/>
+      <mass value="1.5"/>
+      <inertia ixx="0.0094" ixy="0" ixz="0" iyy="0.0094" iyz="0" izz="0.0019"/>
+    </inertial>
+  </link>
+
+  <joint name="plate_joint" type="fixed"><parent link="tool0"/><child link="coil_plate"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <joint name="tip_bot_joint" type="fixed"><parent link="tool0"/><child link="coil_tip_bottom"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <joint name="winding_joint" type="fixed"><parent link="tool0"/><child link="coil_winding"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <joint name="tip_top_joint" type="fixed"><parent link="tool0"/><child link="coil_tip_top"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <joint name="frame_joint" type="fixed"><parent link="tool0"/><child link="coil_frame"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+
+  <gazebo reference="coil_plate"><material>Gazebo/Grey</material></gazebo>
+  <gazebo reference="coil_tip_bottom"><material>Gazebo/Black</material></gazebo>
+  <gazebo reference="coil_winding"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="coil_tip_top"><material>Gazebo/Black</material></gazebo>
+  <gazebo reference="coil_frame"><visual><material>Gazebo/Invisible</material></visual></gazebo>
+
+</robot>
